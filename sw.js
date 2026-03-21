@@ -1,22 +1,22 @@
-// sw.js - Service Worker para Salon bella
+// sw.js - Service Worker para Cherry Nails by Daniela
 
-const CACHE_NAME = 'salon-bella-v1';
+const CACHE_NAME = 'cherry-nails-by-daniela-v1';
 const urlsToCache = [
-  '/bellasalon/',
-  '/bellasalon/index.html',
-  '/bellasalon/admin.html',
-  '/bellasalon/admin-login.html',
-  '/bellasalon/setup-wizard.html',
-  '/bellasalon/editar-negocio.html',
-  '/bellasalon/manifest.json',
-  '/bellasalon/icons/icon-72x72.png',
-  '/bellasalon/icons/icon-96x96.png',
-  '/bellasalon/icons/icon-128x128.png',
-  '/bellasalon/icons/icon-144x144.png',
-  '/bellasalon/icons/icon-152x152.png',
-  '/bellasalon/icons/icon-192x192.png',
-  '/bellasalon/icons/icon-384x384.png',
-  '/bellasalon/icons/icon-512x512.png'
+  '/cherrynailsbydaniela/',
+  '/cherrynailsbydaniela/index.html',
+  '/cherrynailsbydaniela/admin.html',
+  '/cherrynailsbydaniela/admin-login.html',
+  '/cherrynailsbydaniela/setup-wizard.html',
+  '/cherrynailsbydaniela/editar-negocio.html',
+  '/cherrynailsbydaniela/manifest.json',
+  '/cherrynailsbydaniela/icons/icon-72x72.png',
+  '/cherrynailsbydaniela/icons/icon-96x96.png',
+  '/cherrynailsbydaniela/icons/icon-128x128.png',
+  '/cherrynailsbydaniela/icons/icon-144x144.png',
+  '/cherrynailsbydaniela/icons/icon-152x152.png',
+  '/cherrynailsbydaniela/icons/icon-192x192.png',
+  '/cherrynailsbydaniela/icons/icon-384x384.png',
+  '/cherrynailsbydaniela/icons/icon-512x512.png'
 ];
 
 // ============================================
@@ -108,7 +108,7 @@ self.addEventListener('fetch', event => {
           }
           // Si no hay cache y es imagen, devolver icon por defecto
           if (event.request.url.match(/\.(jpg|jpeg|png|gif|svg|webp)$/)) {
-            return caches.match('/bellasalon/icons/icon-192x192.png');
+            return caches.match('/cherrynailsbydaniela/icons/icon-192x192.png');
           }
           return new Response('Error de red', { status: 408 });
         });
@@ -138,6 +138,6 @@ self.addEventListener('message', event => {
   }
 });
 
-console.log('✅ Service Worker configurado para Salon bella');
+console.log('✅ Service Worker configurado para Cherry Nails by Daniela');
 console.log('📦 Cache:', CACHE_NAME);
 console.log('📄 Archivos a cachear:', urlsToCache.length);
